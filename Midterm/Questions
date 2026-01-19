@@ -1,0 +1,21 @@
+# บรรทัดแรก n เป็นจำนวนของสินค้าทั้งหมด
+
+# บรรทัด n ต่อไป เป็นรหัสสินค้าเป็นเลขจำนวนเต็ม
+
+# บรรทัดสุดท้ายเป็นรหัสสินค้าที่ต้องการหา เป็นเลขจำนวนเต็ม
+
+amount_pkg = int(input())
+pkg_ls = []
+count = 1
+while count <= amount_pkg :
+    id_pkg = int(input())
+    pkg_ls.append(id_pkg)
+    if count == amount_pkg :
+        find_id = int(input())
+        break
+    count += 1
+positions = [] 
+for i in range(len(pkg_ls)):
+    if pkg_ls[i] == find_id:
+        positions.append(i)
+print(f"Position :{positions}")

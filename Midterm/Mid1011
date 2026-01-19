@@ -1,0 +1,15 @@
+n = int(input())
+even_total= 1
+even_count = 0
+while True : 
+    if n == 0 : 
+        break
+    digit = n % 10 
+    n//=10 
+    if digit % 2 == 0 : 
+        even_total *=digit 
+        even_count += 1
+if even_count == 0 :
+    print(-1)
+else:
+    print(even_total)

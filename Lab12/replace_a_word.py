@@ -1,0 +1,7 @@
+word = input()
+find = input()
+replace = input()
+new_word = word.replace(find,replace)
+print(word.find(find))
+print(word.count(find))
+print(new_word)

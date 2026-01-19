@@ -1,0 +1,53 @@
+#take xy axis of 2 point Ad infinitum (While True loop)
+#find eulclid distance 
+#find horizontal (x1-x2) distance 
+#find vertical(y1-y2) distance 
+#check for direction IE: north(Y2 up BUT same point horizontaly) south(Y2 down BUT same point horizontaly) 
+# east (X2 is more than X1 ) west (X2 is less that X1)
+#exit when all position is 0
+import math
+while True :
+    
+    print('<<Point a>>')
+    x_a = int(input('Enter x coordinate: '))
+    y_a = int(input('Enter y coordinate: '))
+    print('<<Point b>>')
+    x_b = int(input('Enter x coordinate: '))
+    y_b = int(input('Enter y coordinate: '))
+    if x_a == 0 and x_b == 0 and y_a == 0 and y_b == 0 :
+        print('Goodbye')
+        break
+    print(f'Distance between ({x_a}, {y_a}) and ({x_b}, {y_b}):')
+    euclid_dist = math.sqrt(((x_a-x_b)**2)+((y_a-y_b)**2))
+    horizontal_dist = x_b - x_a
+    vertical_dist = y_b - y_a
+    print(f'Euclidean distance is {euclid_dist:.2f}.')
+    print(f'Horizontal distance is {abs(horizontal_dist)}.')
+    print(f'Vertical distance is {abs(vertical_dist)}.')
+    direction1 = ''
+    direction2 = ''
+    lat = False
+    vert = False
+    if (x_a != x_b) or (y_a != y_b):
+        if (vertical_dist>0)  :
+            direction1 = 'north'
+            vert = True
+        elif (vertical_dist<0) :
+            direction1 = 'south'
+            vert = True
+        
+        if (horizontal_dist<0):
+            direction2 = 'west'
+            lat = True
+        elif (horizontal_dist>0) :
+            direction2 = 'east'
+            lat = True
+        if bool(lat and vert) == True : 
+            print(f'We are going {direction1}-{direction2}.')
+        elif bool(lat) == True :
+            print(f'We are going {direction2}.')
+        elif bool(vert) == True :
+            print(f'We are going {direction1}.')    
+    elif (x_a == x_b) and (y_a == y_b):
+        print('We are going nowhere.')
+    
